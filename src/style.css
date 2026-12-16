@@ -1,0 +1,63 @@
+:root{--bg:#fff;--surface:#f5f7fa;--feature:#e8fdf0;--primary:#00ed64;--primary-dark:#00684a;--accent:#001e2b;--muted:#5c6c7a;--border:#dce8df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--accent);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.55;font-size:16px}
+a{color:var(--primary-dark);text-decoration:none}
+a:focus-visible{outline:2px solid var(--primary-dark);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:24px 18px 40px}
+.card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px;box-shadow:rgba(0,0,0,.15) 0 3px 9px}
+h1,h2{font-family:"Noto Serif",serif;font-weight:600;color:var(--accent)}
+/* Box thông tin: hình trái, thông tin/link phải, căn giữa dọc, ôm sát nội dung */
+.profile{display:flex;gap:20px;align-items:center;text-align:left}
+.avatar{width:128px;height:128px;flex:0 0 auto;border-radius:50%;object-fit:cover;border:3px solid var(--primary);box-shadow:rgba(0,0,0,.15) 0 3px 9px}
+.info{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+h1{margin:0;font-size:32px;line-height:1.15}
+.bio{color:var(--muted);margin:8px 0 0;font-size:15px;line-height:1.5}
+.links{display:flex;gap:10px;margin-top:14px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--primary);color:var(--accent);transition:background 150ms ease-out,transform 150ms ease-out}
+.icon-btn svg{width:22px;height:22px}
+.icon-btn:hover{background:#00c853;transform:translateY(-1px)}
+/* Card chủ đề */
+.topics{display:grid;gap:12px;margin-top:14px}
+.topic{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:16px 20px;transition:transform 250ms ease-out,border-color 150ms ease-out}
+.topic h2{margin:0;font-size:23px;line-height:1.35}
+.topic.feature{background:var(--feature);border-top:4px solid var(--primary)}
+.topic .status{flex:0 0 auto;color:var(--primary-dark);font-weight:700;font-size:13px;background:#fff;border:1px solid var(--border);border-radius:9999px;padding:6px 12px}
+a.topic.link:hover{transform:translateY(-2px);border-color:var(--primary-dark)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
+@media(max-width:540px){
+  .wrap{padding:16px 12px 36px}
+  .card{padding:16px}
+  .profile{gap:14px}
+  .avatar{width:96px;height:96px}
+  h1{font-size:27px}
+  .bio{font-size:14px}
+  .links{margin-top:10px;gap:8px}
+  .topic{padding:14px 16px}
+  .topic h2{font-size:19px}
+}
+@media(max-width:380px){
+  .profile{gap:12px}
+  .avatar{width:76px;height:76px}
+  h1{font-size:24px}
+  .bio{font-size:13.5px}
+}
+
+/* Animation nhẹ: chỉ transform/opacity, thân thiện điện thoại */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.profile{animation:fadeUp 450ms ease-out both}
+.topics .topic{animation:fadeUp 450ms ease-out both}
+.topics .topic:nth-child(1){animation-delay:70ms}
+.topics .topic:nth-child(2){animation-delay:140ms}
+.topics .topic:nth-child(3){animation-delay:210ms}
+footer{animation:fadeUp 450ms ease-out 280ms both}
+.avatar{animation:floaty 4.5s ease-in-out infinite}
+.topic{transition:transform 200ms ease-out,box-shadow 200ms ease-out,border-color 150ms ease-out}
+.topic:hover,.topic:active{transform:translateY(-2px);box-shadow:rgba(0,104,74,.18) 0 8px 18px}
+.topic .status{transition:transform 200ms ease-out}
+.topic:hover .status,.topic:active .status{transform:translateX(3px)}
+.icon-btn:active{transform:scale(.94)}
+@media(max-width:540px){.avatar{width:104px;height:104px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
