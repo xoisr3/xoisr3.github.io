@@ -11,8 +11,17 @@ jobs:
         with: {node-version: 20, cache: npm}
       - run: npm ci
       - run: npm run build
+      - name: Assemble site (hub at /bio, placeholder at root)
+        run: |
+          mkdir -p site/bio
+          cp -r dist/. site/bio/
+          cat > site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thịnh Fullstack</title><style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#fff;color:#001e2b;text-align:center;padding:24px}h1{font-size:32px;margin:0 0 8px}p{color:#5f6b7a;margin:0 0 20px}a{background:#00ed64;color:#001e2b;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:700}</style></head>
+          <body><main><h1>Thịnh Fullstack</h1><p>Portfolio đang được xây dựng.</p><a href="./bio/">Xem trang tài liệu</a></main></body></html>
+          HTML
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
-        with: {path: dist}
+        with: {path: site}
       - id: deployment
         uses: actions/deploy-pages@v4
